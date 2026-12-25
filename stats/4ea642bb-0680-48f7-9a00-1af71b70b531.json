@@ -1,0 +1,51 @@
+{
+  "stats": {
+    "minecraft:picked_up": {
+      "minecraft:dirt": 1,
+      "minecraft:stick": 65,
+      "minecraft:cod": 1,
+      "minecraft:kelp": 72,
+      "minecraft:bone_meal": 1
+    },
+    "minecraft:dropped": {
+      "minecraft:bone_meal": 1,
+      "minecraft:elytra": 1,
+      "minecraft:kelp": 49,
+      "minecraft:stick": 1
+    },
+    "minecraft:used": {
+      "minecraft:stone": 201,
+      "minecraft:sand": 1159,
+      "minecraft:bone_meal": 932,
+      "minecraft:splash_potion": 5,
+      "minecraft:clay": 47,
+      "minecraft:diorite": 15,
+      "minecraft:gravel": 494,
+      "minecraft:dirt": 227,
+      "minecraft:leather_helmet": 1
+    },
+    "minecraft:mined": {
+      "minecraft:dirt": 1
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 110904,
+      "minecraft:walk_one_cm": 7226,
+      "minecraft:leave_game": 2,
+      "minecraft:walk_under_water_one_cm": 1811781,
+      "minecraft:play_time": 110904,
+      "minecraft:jump": 213,
+      "minecraft:time_since_death": 110904,
+      "minecraft:aviate_one_cm": 30771,
+      "minecraft:drop": 4,
+      "minecraft:sprint_one_cm": 21988,
+      "minecraft:fall_one_cm": 6141,
+      "minecraft:swim_one_cm": 34163,
+      "minecraft:total_world_time": 110904,
+      "minecraft:fly_one_cm": 480969,
+      "minecraft:walk_on_water_one_cm": 156007,
+      "minecraft:crouch_one_cm": 15,
+      "minecraft:sneak_time": 3955
+    }
+  },
+  "DataVersion": 5141
+}

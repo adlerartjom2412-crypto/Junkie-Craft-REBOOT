@@ -1,0 +1,40 @@
+{
+  "stats": {
+    "minecraft:picked_up": {
+      "minecraft:command_block": 32,
+      "minecraft:redstone": 5
+    },
+    "minecraft:killed": {
+      "minecraft:spider": 1
+    },
+    "minecraft:used": {
+      "minecraft:repeating_command_block": 22,
+      "minecraft:repeater": 5,
+      "minecraft:redstone_torch": 6,
+      "minecraft:chain_command_block": 3,
+      "minecraft:redstone": 51,
+      "minecraft:deepslate": 5,
+      "minecraft:light": 19,
+      "minecraft:command_block": 2,
+      "minecraft:bedrock": 548
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 21791,
+      "minecraft:walk_one_cm": 44377,
+      "minecraft:leave_game": 1,
+      "minecraft:mob_kills": 1,
+      "minecraft:damage_taken": 40,
+      "minecraft:damage_dealt": 160,
+      "minecraft:play_time": 21791,
+      "minecraft:jump": 54,
+      "minecraft:time_since_death": 21791,
+      "minecraft:sprint_one_cm": 19022,
+      "minecraft:total_world_time": 21791,
+      "minecraft:fly_one_cm": 46080,
+      "minecraft:walk_on_water_one_cm": 138,
+      "minecraft:crouch_one_cm": 1698,
+      "minecraft:sneak_time": 905
+    }
+  },
+  "DataVersion": 5141
+}

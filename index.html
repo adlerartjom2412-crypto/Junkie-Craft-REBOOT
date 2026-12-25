@@ -1,1 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junkie Craft REBOOT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d12;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26313c}
+.logo{font-size:22px;font-weight:bold;color:#72e6a0}
+nav a{color:#aaa;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:110px 20px 90px;background:radial-gradient(ellipse,#183c2b,#090d12 70%)}
+.hero h1{font-size:clamp(38px,7vw,72px);margin:0}
+.hero h1 span{color:#72e6a0}
+.hero p{color:#aaa;font-size:17px}
+.button{display:inline-block;background:#72e6a0;color:#07110b;padding:14px 24px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:20px}
+main{max-width:1000px;margin:auto;padding:35px 20px}
+h2{margin-top:45px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#121a23;border:1px solid #253342;border-radius:12px;padding:24px}
+.card p{color:#9ba8b5;margin-bottom:0}
+.number{font-size:30px;font-weight:bold;color:#72e6a0}
+footer{text-align:center;color:#687582;padding:40px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">JUNKIE CRAFT</div>
+<nav><a href="#info">Info</a><a href="#stats">Stats</a><a href="#regeln">Regeln</a></nav>
+</header>
 
+<section class="hero">
+<p>WELCOME TO THE NEW ERA</p>
+<h1>JUNKIE CRAFT <span>REBOOT</span></h1>
+<p>Eine neue Welt. Ein neuer Anfang. Eine neue Geschichte.</p>
+<a class="button" href="#info">SERVER ENTDECKEN</a>
+</section>
+
+<main>
+<section id="info">
+<h2>Server Information</h2>
+<div class="cards">
+<div class="card"><p>STATUS</p><div class="number">Unbekannt</div><p>Live-Status noch nicht verbunden</p></div>
+<div class="card"><p>VERSION</p><div class="number">1.21.x</div><p>Java Edition</p></div>
+<div class="card"><p>COMMUNITY</p><div class="number">JCR</div><p>Junkie Craft REBOOT</p></div>
+</div>
+</section>
+
+<section id="stats">
+<h2>Spieler Statistiken</h2>
+<div class="cards">
+<div class="card"><p>Blöcke abgebaut</p><div class="number">---</div></div>
+<div class="card"><p>Spielzeit</p><div class="number">---</div></div>
+<div class="card"><p>Spieler online</p><div class="number">---</div></div>
+</div>
+<p style="color:#8996a3">Statistiken werden nach Verbindung mit eurem Server angezeigt.</p>
+</section>
+
+<section id="regeln">
+<h2>Server Regeln</h2>
+<div class="card">
+<p>01 · Kein Griefing</p>
+<p>02 · Kein Cheating</p>
+<p>03 · Respektvoller Umgang</p>
+<p>04 · Habt Spaß!</p>
+</div>
+</section>
+</main>
+
+<footer>JUNKIE CRAFT REBOOT · 2026</footer>
+</body>
+</html>

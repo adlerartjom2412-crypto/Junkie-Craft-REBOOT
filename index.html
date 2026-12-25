@@ -10,6 +10,7 @@ body{margin:0;background:#090d12;color:#fff;font-family:Arial,sans-serif}
 header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26313c}
 .logo{font-size:22px;font-weight:bold;color:#72e6a0}
 nav a{color:#aaa;text-decoration:none;margin-left:20px}
+nav a:hover{color:#72e6a0}
 .hero{text-align:center;padding:110px 20px 90px;background:radial-gradient(ellipse,#183c2b,#090d12 70%)}
 .hero h1{font-size:clamp(38px,7vw,72px);margin:0}
 .hero h1 span{color:#72e6a0}
@@ -19,55 +20,230 @@ main{max-width:1000px;margin:auto;padding:35px 20px}
 h2{margin-top:45px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
 .card{background:#121a23;border:1px solid #253342;border-radius:12px;padding:24px}
-.card p{color:#9ba8b5;margin-bottom:0}
-.number{font-size:30px;font-weight:bold;color:#72e6a0}
+.card p{color:#9ba8b5;margin-bottom:0;margin-top:6px}
+.number{font-size:30px;font-weight:bold;color:#72e6a0;margin-top:6px}
+.online{color:#72e6a0}
+.offline{color:#ff6b6b}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #253342}
+th{color:#72e6a0;font-size:14px;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+.player-list{margin-top:10px;color:#cfd8e3;font-size:14px}
 footer{text-align:center;color:#687582;padding:40px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">JUNKIE CRAFT</div>
-<nav><a href="#info">Info</a><a href="#stats">Stats</a><a href="#regeln">Regeln</a></nav>
+  <div class="logo">JUNKIE CRAFT</div>
+  <nav>
+    <a href="#info">Info</a>
+    <a href="#stats">Stats</a>
+    <a href="#rangliste">Rangliste</a>
+    <a href="#regeln">Regeln</a>
+  </nav>
 </header>
 
 <section class="hero">
-<p>WELCOME TO THE NEW ERA</p>
-<h1>JUNKIE CRAFT <span>REBOOT</span></h1>
-<p>Eine neue Welt. Ein neuer Anfang. Eine neue Geschichte.</p>
-<a class="button" href="#info">SERVER ENTDECKEN</a>
+  <p>WELCOME TO THE NEW ERA</p>
+  <h1>JUNKIE CRAFT <span>REBOOT</span></h1>
+  <p>Eine neue Welt. Ein neuer Anfang. Eine neue Geschichte.</p>
+  <a class="button" href="#info">SERVER ENTDECKEN</a>
 </section>
 
 <main>
-<section id="info">
-<h2>Server Information</h2>
-<div class="cards">
-<div class="card"><p>STATUS</p><div class="number">Unbekannt</div><p>Live-Status noch nicht verbunden</p></div>
-<div class="card"><p>VERSION</p><div class="number">1.21.x</div><p>Java Edition</p></div>
-<div class="card"><p>COMMUNITY</p><div class="number">JCR</div><p>Junkie Craft REBOOT</p></div>
-</div>
-</section>
+  <section id="info">
+    <h2>Server Information</h2>
+    <div class="cards">
+      <div class="card">
+        <p>STATUS</p>
+        <div class="number" id="server-status">Lädt...</div>
+        <p id="server-motd">Verbinde mit Server...</p>
+      </div>
+      <div class="card">
+        <p>SPIELER ONLINE</p>
+        <div class="number" id="players-online">- / -</div>
+        <div class="player-list" id="player-list"></div>
+      </div>
+      <div class="card">
+        <p>VERSION</p>
+        <div class="number" id="server-version">1.21.x</div>
+        <p id="server-ip-display">Java Edition</p>
+      </div>
+    </div>
+  </section>
 
-<section id="stats">
-<h2>Spieler Statistiken</h2>
-<div class="cards">
-<div class="card"><p>Blöcke abgebaut</p><div class="number">---</div></div>
-<div class="card"><p>Spielzeit</p><div class="number">---</div></div>
-<div class="card"><p>Spieler online</p><div class="number">---</div></div>
-</div>
-<p style="color:#8996a3">Statistiken werden nach Verbindung mit eurem Server angezeigt.</p>
-</section>
+  <section id="stats">
+    <h2>Server Statistiken (Gesamt)</h2>
+    <div class="cards">
+      <div class="card">
+        <p>Blöcke abgebaut</p>
+        <div class="number" id="stat-mined">---</div>
+      </div>
+      <div class="card">
+        <p>Spielzeit gesamt</p>
+        <div class="number" id="stat-playtime">---</div>
+      </div>
+      <div class="card">
+        <p>Mobs besiegt</p>
+        <div class="number" id="stat-kills">---</div>
+      </div>
+      <div class="card">
+        <p>Tode gesamt</p>
+        <div class="number" id="stat-deaths">---</div>
+      </div>
+    </div>
+    <p id="stats-note" style="color:#8996a3;font-size:14px">Lade Stats aus <code>stats/index.json</code>...</p>
+  </section>
 
-<section id="regeln">
-<h2>Server Regeln</h2>
-<div class="card">
-<p>01 · Kein Griefing</p>
-<p>02 · Kein Cheating</p>
-<p>03 · Respektvoller Umgang</p>
-<p>04 · Habt Spaß!</p>
-</div>
-</section>
+  <section id="rangliste">
+    <h2>Spieler Rangliste</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Spieler</th>
+            <th>Blöcke abgebaut</th>
+            <th>Spielzeit</th>
+            <th>Kills</th>
+            <th>Tode</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr><td colspan="6" style="color:#8996a3">Noch keine Stats-Dateien hochgeladen.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="regeln">
+    <h2>Server Regeln</h2>
+    <div class="card">
+      <p>01 · Kein Griefing</p>
+      <p>02 · Kein Cheating</p>
+      <p>03 · Respektvoller Umgang</p>
+      <p>04 · Habt Spaß!</p>
+    </div>
+  </section>
 </main>
 
 <footer>JUNKIE CRAFT REBOOT · 2026</footer>
+
+<script>
+// === HIER EURE SERVER-IP EINTRAGEN ===
+const SERVER_IP = "deine.server.ip";
+
+// 1. Live-Status abrufen
+document.getElementById("server-ip-display").textContent = SERVER_IP;
+
+async function loadServerStatus() {
+  try {
+    const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(SERVER_IP)}`);
+    const data = await res.json();
+
+    const statusEl = document.getElementById("server-status");
+    const motdEl = document.getElementById("server-motd");
+    const playersEl = document.getElementById("players-online");
+    const listEl = document.getElementById("player-list");
+    const versionEl = document.getElementById("server-version");
+
+    if (data.online) {
+      statusEl.textContent = "ONLINE";
+      statusEl.className = "number online";
+      motdEl.textContent = data.motd?.clean ? data.motd.clean[0] : "Server ist erreichbar";
+      playersEl.textContent = `${data.players.online} / ${data.players.max}`;
+      if (data.version) versionEl.textContent = data.version;
+
+      if (data.players.list && data.players.list.length > 0) {
+        listEl.textContent = "Online: " + data.players.list.map(p => p.name).join(", ");
+      } else {
+        listEl.textContent = "Gerade niemand online";
+      }
+    } else {
+      statusEl.textContent = "OFFLINE";
+      statusEl.className = "number offline";
+      motdEl.textContent = "Server ist aktuell nicht erreichbar";
+      playersEl.textContent = "0 / 0";
+      listEl.textContent = "";
+    }
+  } catch (e) {
+    document.getElementById("server-status").textContent = "FEHLER";
+    document.getElementById("server-motd").textContent = "Status konnte nicht geladen werden";
+  }
+}
+
+// 2. Stats aus stats/index.json und world/stats/*.json auslesen
+function sumObject(obj) {
+  if (!obj) return 0;
+  return Object.values(obj).reduce((a, b) => a + b, 0);
+}
+
+function formatPlaytime(ticks) {
+  const hours = Math.floor(ticks / 72000);
+  const mins = Math.floor((ticks % 72000) / 1200);
+  return `${hours}h ${mins}m`;
+}
+
+async function loadStats() {
+  try {
+    const indexRes = await fetch("stats/index.json");
+    if (!indexRes.ok) throw new Error("Keine stats/index.json gefunden");
+    const players = await indexRes.json();
+
+    let totalMined = 0, totalTicks = 0, totalKills = 0, totalDeaths = 0;
+    const rows = [];
+
+    for (const p of players) {
+      try {
+        const res = await fetch(`stats/${p.file}`);
+        if (!res.ok) continue;
+        const json = await res.json();
+        const stats = json.stats || {};
+        const custom = stats["minecraft:custom"] || {};
+
+        const mined = sumObject(stats["minecraft:mined"]);
+        const ticks = custom["minecraft:play_time"] || custom["minecraft:play_one_minute"] || 0;
+        const kills = custom["minecraft:mob_kills"] || 0;
+        const deaths = custom["minecraft:deaths"] || 0;
+
+        totalMined += mined;
+        totalTicks += ticks;
+        totalKills += kills;
+        totalDeaths += deaths;
+
+        rows.push({ name: p.name, mined, ticks, kills, deaths });
+      } catch {}
+    }
+
+    if (rows.length === 0) throw new Error("Keine gültigen Spieler-Stats");
+
+    document.getElementById("stat-mined").textContent = totalMined.toLocaleString("de-DE");
+    document.getElementById("stat-playtime").textContent = formatPlaytime(totalTicks);
+    document.getElementById("stat-kills").textContent = totalKills.toLocaleString("de-DE");
+    document.getElementById("stat-deaths").textContent = totalDeaths.toLocaleString("de-DE");
+    document.getElementById("stats-note").textContent = `Basierend auf ${rows.length} Spieler-Statistik(en).`;
+
+    rows.sort((a, b) => b.mined - a.mined);
+    const tbody = document.getElementById("leaderboard-body");
+    tbody.innerHTML = rows.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td><strong>${r.name}</strong></td>
+        <td>${r.mined.toLocaleString("de-DE")}</td>
+        <td>${formatPlaytime(r.ticks)}</td>
+        <td>${r.kills.toLocaleString("de-DE")}</td>
+        <td>${r.deaths.toLocaleString("de-DE")}</td>
+      </tr>
+    `).join("");
+  } catch (e) {
+    document.getElementById("stats-note").innerHTML =
+      "Noch keine Stats verbunden. Lege im Repo den Ordner <code>stats/</code> mit euren <code>.json</code>-Dateien und einer <code>index.json</code> an.";
+  }
+}
+
+loadServerStatus();
+loadStats();
+setInterval(loadServerStatus, 60000);
+</178.33.123.40:25605>
 </body>
 </html>

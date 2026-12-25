@@ -15,12 +15,14 @@
     .hero { background: #3ce6d4; padding: 2.5rem 1.5rem 3rem; border-bottom: 4px solid #0d0d0d; }
     .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
     h1 { font-family: 'Press Start 2P', monospace; font-size: clamp(1.6rem, 4.5vw, 2.8rem); line-height: 1.25; margin-bottom: 1rem; }
-    .subtitle { max-width: 620px; font-size: 0.95rem; line-height: 1.55; margin-bottom: 1.25rem; }
+    .subtitle { max-width: 660px; font-size: 0.95rem; line-height: 1.55; margin-bottom: 1.25rem; }
+
+    .top-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.75rem; }
     .ip-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; background: #111; color: #fff; padding: 0.7rem 1rem; border: 3px solid #111; font-size: 0.85rem; }
-    .btn { display: inline-block; text-decoration: none; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.78rem; padding: 0.55rem 0.95rem; border: 2px solid #3ce6d4; background: #3ce6d4; color: #111; cursor: pointer; text-transform: uppercase; }
-    .btn:hover { background: #fff; border-color: #fff; }
-    .btn-dark { border-color: #111; background: #111; color: #3ce6d4; }
-    .btn-dark:hover { background: #3ce6d4; color: #111; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.78rem; padding: 0.65rem 1rem; border: 3px solid #111; background: #111; color: #3ce6d4; cursor: pointer; text-transform: uppercase; }
+    .btn:hover { background: #fff; color: #111; }
+    .btn-mint { border-color: #111; background: #5ee650; color: #111; }
+    .btn-mint:hover { background: #fff; color: #111; }
 
     .cards-section { background: #0d0d0d; padding: 2.5rem 1.5rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; }
@@ -46,10 +48,8 @@
     summary .idx { color: #3ce6d4; margin-right: 0.75rem; font-family: 'Press Start 2P', monospace; font-size: 0.8rem; }
     details p { margin-top: 0.75rem; color: #d4d4d4; font-size: 0.9rem; line-height: 1.5; }
 
-    .mod-card { background: #fff; border: 3px solid #111; padding: 1.35rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .mod-card { background: #fff; border: 3px solid #111; padding: 1.35rem 1.5rem; display: flex; flex-direction: column; gap: 0.65rem; }
     .mod-card code { background: #ecece6; padding: 0.15rem 0.4rem; font-size: 0.85rem; }
-    .mod-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.25rem; }
-    .hint { font-size: 0.82rem; color: #444; }
   </style>
 </head>
 <body>
@@ -57,10 +57,20 @@
     <div class="wrap">
       <div class="eyebrow">Live vom Server · Junkie Craft REBOOT</div>
       <h1>STATS &amp; INFO</h1>
-      <p class="subtitle">Alle Infos zum Server, Modpack und den Regeln – Ranglisten und Spieler-Tracking kommen morgen.</p>
-      <div class="ip-bar">
-        <span>IP: <strong id="server-ip">178.33.123.40:25605</strong></span>
-        <button class="btn" id="copy-ip" type="button">IP kopieren</button>
+      <p class="subtitle">Server-IP, Modpack-Download und Regeln auf einen Blick – das Spieler-Tracking kommt morgen.</p>
+      <div class="top-actions">
+        <div class="ip-bar">
+          <span>IP: <strong id="server-ip">178.33.123.40:25605</strong></span>
+          <button class="btn" id="copy-ip" type="button">IP kopieren</button>
+        </div>
+        <a
+          class="btn btn-mint"
+          id="modpack-download"
+          href="https://github.com/adlerartjom2412-crypto/Junkie-Craft-REBOOT/releases/latest/download/Junkieverein%201.0.0%20(3).mrpack"
+          download
+        >
+          Modpack (.mrpack)
+        </a>
       </div>
     </div>
   </section>
@@ -123,20 +133,10 @@
 
   <section class="section light">
     <div class="wrap">
-      <h2>Modpack</h2>
+      <h2>Modpack-Details</h2>
       <div class="mod-card">
-        <p><strong>Loader &amp; Version:</strong> Fabric 1.21.1</p>
-        <p><strong>Paket:</strong> <code>Junkieverein 1.0.0 (3).mrpack</code> (u. a. <code>mod-access-control-fabric-1.21.1-1.0.3.jar</code>)</p>
-        <div class="mod-actions">
-          <a
-            class="btn btn-dark"
-            href="https://github.com/adlerartjom2412-crypto/Junkie-Craft-REBOOT/releases/latest/download/Junkieverein%201.0.0%20(3).mrpack"
-            download
-          >
-            Modpack herunterladen (.mrpack)
-          </a>
-          <span class="hint">Falls der Link 404 zeigt, Datei unter diesem Namen im neuesten GitHub Release anhängen.</span>
-        </div>
+        <p><strong>Mod-Hinweis im Paket:</strong> <code>mod-access-control-fabric-26_4-1_0_3-ohne-befehle.jar</code>[cite: 10]</p>
+        <p><strong>Wichtig:</strong> In deinem GitHub Release muss der exakte Dateiname der hochgeladenen <code>.mrpack</code>-Datei zur <code>href</code>-URL oben passen, sonst gibt es beim Klick ein 404.</p>
       </div>
     </div>
   </section>

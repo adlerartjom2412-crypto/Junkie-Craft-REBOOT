@@ -1,135 +1,4 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Junkie Craft REBOOT</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090d12;color:#fff;font-family:Arial,sans-serif}
-header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26313c}
-.logo{font-size:22px;font-weight:bold;color:#72e6a0}
-nav a{color:#aaa;text-decoration:none;margin-left:20px}
-nav a:hover{color:#72e6a0}
-.hero{text-align:center;padding:110px 20px 90px;background:radial-gradient(ellipse,#183c2b,#090d12 70%)}
-.hero h1{font-size:clamp(38px,7vw,72px);margin:0}
-.hero h1 span{color:#72e6a0}
-.hero p{color:#aaa;font-size:17px}
-.button{display:inline-block;background:#72e6a0;color:#07110b;padding:14px 24px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:20px}
-main{max-width:1000px;margin:auto;padding:35px 20px}
-h2{margin-top:45px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#121a23;border:1px solid #253342;border-radius:12px;padding:24px}
-.card p{color:#9ba8b5;margin-bottom:0;margin-top:6px}
-.number{font-size:30px;font-weight:bold;color:#72e6a0;margin-top:6px}
-.online{color:#72e6a0}
-.offline{color:#ff6b6b}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{padding:12px;text-align:left;border-bottom:1px solid #253342}
-th{color:#72e6a0;font-size:14px;text-transform:uppercase}
-tr:last-child td{border-bottom:none}
-.player-list{margin-top:10px;color:#cfd8e3;font-size:14px}
-footer{text-align:center;color:#687582;padding:40px}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">JUNKIE CRAFT</div>
-  <nav>
-    <a href="#info">Info</a>
-    <a href="#stats">Stats</a>
-    <a href="#rangliste">Rangliste</a>
-    <a href="#regeln">Regeln</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <p>WELCOME TO THE NEW ERA</p>
-  <h1>JUNKIE CRAFT <span>REBOOT</span></h1>
-  <p>Eine neue Welt. Ein neuer Anfang. Eine neue Geschichte.</p>
-  <a class="button" href="#info">SERVER ENTDECKEN</a>
-</section>
-
-<main>
-  <section id="info">
-    <h2>Server Information</h2>
-    <div class="cards">
-      <div class="card">
-        <p>STATUS</p>
-        <div class="number" id="server-status">Lädt...</div>
-        <p id="server-motd">Verbinde mit Server...</p>
-      </div>
-      <div class="card">
-        <p>SPIELER ONLINE</p>
-        <div class="number" id="players-online">- / -</div>
-        <div class="player-list" id="player-list"></div>
-      </div>
-      <div class="card">
-        <p>VERSION</p>
-        <div class="number" id="server-version">1.21.x</div>
-        <p id="server-ip-display">Java Edition</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="stats">
-    <h2>Server Statistiken (Gesamt)</h2>
-    <div class="cards">
-      <div class="card">
-        <p>Blöcke abgebaut</p>
-        <div class="number" id="stat-mined">---</div>
-      </div>
-      <div class="card">
-        <p>Spielzeit gesamt</p>
-        <div class="number" id="stat-playtime">---</div>
-      </div>
-      <div class="card">
-        <p>Mobs besiegt</p>
-        <div class="number" id="stat-kills">---</div>
-      </div>
-      <div class="card">
-        <p>Tode gesamt</p>
-        <div class="number" id="stat-deaths">---</div>
-      </div>
-    </div>
-    <p id="stats-note" style="color:#8996a3;font-size:14px">Lade Stats aus <code>stats/index.json</code>...</p>
-  </section>
-
-  <section id="rangliste">
-    <h2>Spieler Rangliste</h2>
-    <div class="card">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Spieler</th>
-            <th>Blöcke abgebaut</th>
-            <th>Spielzeit</th>
-            <th>Kills</th>
-            <th>Tode</th>
-          </tr>
-        </thead>
-        <tbody id="leaderboard-body">
-          <tr><td colspan="6" style="color:#8996a3">Noch keine Stats-Dateien hochgeladen.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="regeln">
-    <h2>Server Regeln</h2>
-    <div class="card">
-      <p>01 · Kein Griefing</p>
-      <p>02 · Kein Cheating</p>
-      <p>03 · Respektvoller Umgang</p>
-      <p>04 · Habt Spaß!</p>
-    </div>
-  </section>
-</main>
-
-<footer>JUNKIE CRAFT REBOOT · 2026</footer>
-
-<script>
+<178.33.123.40:25605>
 // === HIER EURE SERVER-IP EINTRAGEN ===
 const SERVER_IP = "deine.server.ip";
 
@@ -172,7 +41,7 @@ async function loadServerStatus() {
   }
 }
 
-// 2. Stats aus stats/index.json und world/stats/*.json auslesen
+// 2. Hilfsfunktionen
 function sumObject(obj) {
   if (!obj) return 0;
   return Object.values(obj).reduce((a, b) => a + b, 0);
@@ -184,18 +53,39 @@ function formatPlaytime(ticks) {
   return `${hours}h ${mins}m`;
 }
 
+// Spielernamen automatisch über UUID nachschlagen
+async function getPlayerName(fileOrEntry) {
+  // Falls in index.json trotzdem mal {name, file} steht
+  if (typeof fileOrEntry === "object" && fileOrEntry.name) {
+    return fileOrEntry.name;
+  }
+  const fileName = typeof fileOrEntry === "string" ? fileOrEntry : fileOrEntry.file;
+  const uuid = fileName.replace(".json", "");
+
+  try {
+    const res = await fetch(`https://playerdb.co/api/player/minecraft/${uuid}`);
+    const data = await res.json();
+    if (data.success && data.data?.player?.username) {
+      return data.data.player.username;
+    }
+  } catch {}
+  return uuid.slice(0, 8) + "..."; // Fallback, falls Offline-Mode/Cracked UUID
+}
+
+// 3. Stats aus stats/index.json auslesen
 async function loadStats() {
   try {
     const indexRes = await fetch("stats/index.json");
     if (!indexRes.ok) throw new Error("Keine stats/index.json gefunden");
-    const players = await indexRes.json();
+    const entries = await indexRes.json();
 
     let totalMined = 0, totalTicks = 0, totalKills = 0, totalDeaths = 0;
     const rows = [];
 
-    for (const p of players) {
+    for (const entry of entries) {
+      const file = typeof entry === "string" ? entry : entry.file;
       try {
-        const res = await fetch(`stats/${p.file}`);
+        const res = await fetch(`stats/${file}`);
         if (!res.ok) continue;
         const json = await res.json();
         const stats = json.stats || {};
@@ -211,7 +101,8 @@ async function loadStats() {
         totalKills += kills;
         totalDeaths += deaths;
 
-        rows.push({ name: p.name, mined, ticks, kills, deaths });
+        const name = await getPlayerName(entry);
+        rows.push({ name, mined, ticks, kills, deaths });
       } catch {}
     }
 
@@ -244,6 +135,6 @@ async function loadStats() {
 loadServerStatus();
 loadStats();
 setInterval(loadServerStatus, 60000);
-</178.33.123.40:25605>
+</script>
 </body>
 </html>

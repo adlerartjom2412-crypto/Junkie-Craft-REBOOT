@@ -45,9 +45,17 @@
     .button { background: var(--green); color: var(--ink); text-transform: uppercase; cursor: pointer; }
     .button:hover { background: white; }
     .button.download { background: var(--yellow); }
-    .event-card { flex: 1 1 230px; min-height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 8px 12px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: var(--purple); font-size: 0.72rem; line-height: 1.35; }
-    .event-title { font-family: 'Press Start 2P', monospace; font-size: 0.52rem; line-height: 1.5; text-transform: uppercase; }
-    .event-card strong { font-weight: 700; }
+    .dimension-openings { flex: 1 1 280px; min-width: 280px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .portal-card { min-height: 146px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 9px 6px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); color: white; text-align: center; }
+    .portal-card.nether { background: #52215d; }
+    .portal-card.end { background: #242135; }
+    .portal-art { width: 40px; height: 52px; flex: 0 0 auto; padding: 5px; border: 5px solid #111018; box-shadow: 0 0 0 2px #817080; }
+    .portal-art::before { content: ''; display: block; width: 100%; height: 100%; }
+    .nether .portal-art::before { background: repeating-linear-gradient(135deg, #f193ff 0 4px, #a54acc 4px 8px, #652e87 8px 12px); }
+    .end .portal-art { border-color: #68744a; box-shadow: 0 0 0 2px #111018; }
+    .end .portal-art::before { background: radial-gradient(circle at 22% 30%, #efffc7 0 1px, transparent 2px), radial-gradient(circle at 75% 68%, #bbffe8 0 1px, transparent 2px), radial-gradient(circle at 62% 25%, #e8caff 0 1px, transparent 2px), #171321; }
+    .portal-name { font-family: 'Space Mono', monospace; font-size: 0.88rem; font-weight: 700; text-transform: uppercase; }
+    .portal-date, .portal-time { font-size: 0.64rem; font-weight: 700; line-height: 1.35; }
     .howto { margin-top: 1.35rem; max-width: 760px; font-family: 'Space Mono', monospace; font-size: 1rem; line-height: 1.6; }
     .section { padding: 3.2rem 0; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 1.7rem; }
@@ -111,10 +119,19 @@
         <div class="actions">
           <div class="ip-box"><span>IP: <strong id="server-ip">178.33.123.40:25605</strong></span><button class="button" id="copy-ip" type="button">IP kopieren</button></div>
           <a class="button download" href="https://github.com/adlerartjom2412-crypto/Junkie-Craft-REBOOT/releases/download/v1.0.0/Junkie.Craft.REBOOT.-.CHAPTER.2.1.0.0.mrpack" download>Modpack herunterladen (.mrpack) ↓</a>
-          <aside class="event-card" aria-label="Öffnung der Dimensionen">
-            <p class="event-title">Dimensionen öffnen</p>
-            <p><strong>Nether:</strong> 27.12.2026 um 19:00 Uhr</p>
-            <p><strong>End:</strong> 02.01.2027 um 19:00 Uhr</p>
+          <aside class="dimension-openings" aria-label="Öffnung der Dimensionen">
+            <div class="portal-card nether">
+              <span class="portal-art" aria-hidden="true"></span>
+              <p class="portal-name">Nether</p>
+              <p class="portal-date">Öffnet 27.12.2026</p>
+              <p class="portal-time">um 19:00 Uhr</p>
+            </div>
+            <div class="portal-card end">
+              <span class="portal-art" aria-hidden="true"></span>
+              <p class="portal-name">End</p>
+              <p class="portal-date">Öffnet 02.01.2027</p>
+              <p class="portal-time">um 19:00 Uhr</p>
+            </div>
           </aside>
         </div>
         <p class="howto">Lade das Modpack herunter, installiere es in deinem Launcher und trag die Server-IP ein – dann kannst du direkt loslegen und mitspielen!</p>

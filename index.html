@@ -7,7 +7,7 @@
   <title>Junkie Craft REBOOT – Stats</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -23,7 +23,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Space Mono', monospace; background: var(--paper); color: var(--ink); }
+    body { font-family: 'Silkscreen', 'Space Mono', monospace; font-weight: 700; background: var(--paper); color: var(--ink); }
     .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
     .topbar { background: var(--mint); border-bottom: 4px solid var(--ink); }
     .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -34,7 +34,7 @@
     .eyebrow, .kicker { font-family: 'Press Start 2P', monospace; font-size: 0.65rem; line-height: 1.8; text-transform: uppercase; }
     h1, h2, h3 { font-family: 'Press Start 2P', monospace; text-transform: uppercase; }
     h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.2; margin: 0.75rem 0 1.1rem; }
-    .intro { max-width: 720px; font-family: Arial, sans-serif; font-size: 1.08rem; line-height: 1.65; }
+    .intro { max-width: 720px; font-family: 'Silkscreen', 'Space Mono', monospace; font-size: 1.08rem; line-height: 1.65; }
     .server-line { display: flex; align-items: center; gap: 9px; margin-top: 1.25rem; font-size: 0.78rem; font-weight: 700; }
     .online-dot { width: 12px; height: 12px; background: var(--green); border: 2px solid var(--ink); }
     .actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 1.6rem; }
@@ -44,11 +44,11 @@
     .button { background: var(--green); color: var(--ink); text-transform: uppercase; cursor: pointer; }
     .button:hover { background: white; }
     .button.download { background: var(--yellow); }
-    .howto { margin-top: 1.35rem; max-width: 760px; font-family: Arial, sans-serif; font-size: 1rem; line-height: 1.6; }
+    .howto { margin-top: 1.35rem; max-width: 760px; font-family: 'Silkscreen', 'Space Mono', monospace; font-size: 1rem; line-height: 1.6; }
     .section { padding: 3.2rem 0; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 1.7rem; }
     h2 { font-size: clamp(1.2rem, 3vw, 1.75rem); line-height: 1.5; }
-    .section-note { font-family: Arial, sans-serif; color: #5c554b; font-size: 0.92rem; }
+    .section-note { font-family: 'Silkscreen', 'Space Mono', monospace; color: #5c554b; font-size: 0.92rem; }
     .leaderboards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .board { min-width: 0; padding: 18px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
     .board.blue { background: var(--blue); } .board.mint { background: var(--mint); } .board.purple { background: #2b1d32; color: white; }
@@ -57,7 +57,7 @@
     .board-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .board-icon { flex: 0 0 40px; height: 40px; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-size: 1.25rem; }
     .board h3 { font-size: 0.72rem; line-height: 1.5; }
-    .board-sub { font-family: Arial, sans-serif; font-size: 0.83rem; margin-top: 3px; }
+    .board-sub { font-family: 'Silkscreen', 'Space Mono', monospace; font-size: 0.83rem; margin-top: 3px; }
     .empty { border-top: 1px solid currentColor; padding-top: 12px; font-size: 0.72rem; line-height: 1.7; opacity: 0.8; }
     .board-list { list-style: none; border-top: 1px solid currentColor; }
     .board-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); font-size: 0.68rem; }
@@ -68,7 +68,12 @@
     .players-section .section-note { color: #c9c1b4; }
     .table-shell { overflow-x: auto; border: 3px solid var(--ink); box-shadow: 5px 5px 0 #000; background: var(--paper); color: var(--ink); }
     table { width: 100%; min-width: 980px; border-collapse: collapse; text-align: left; }
-    th { background: var(--yellow); font-family: 'Press Start 2P', monospace; font-size: 0.55rem; line-height: 1.7; padding: 15px 12px; border-bottom: 3px solid var(--ink); white-space: nowrap; }
+    th { background: var(--yellow); font-family: 'Silkscreen', 'Space Mono', monospace; font-size: 0.78rem; line-height: 1.5; padding: 12px; border-bottom: 3px solid var(--ink); white-space: nowrap; }
+    .sort-button { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+    .sort-button:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+    .sort-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    th[aria-sort="ascending"] .sort-button::after { content: ' ↑'; }
+    th[aria-sort="descending"] .sort-button::after { content: ' ↓'; }
     td { padding: 14px 12px; border-bottom: 1px solid #d5cdb9; font-size: 0.78rem; white-space: nowrap; }
     tbody tr:last-child td { border-bottom: 0; }
     .player-name { font-weight: 700; }
@@ -77,7 +82,7 @@
     .player-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .leader-identity { width: 100%; gap: 7px; }
     .leader-identity .player-avatar { width: 22px; height: 22px; border-width: 1px; }
-    .table-empty { text-align: center; padding: 32px 16px; font-family: Arial, sans-serif; font-size: 0.95rem; white-space: normal; }
+    .table-empty { text-align: center; padding: 32px 16px; font-family: 'Silkscreen', 'Space Mono', monospace; font-size: 0.95rem; white-space: normal; }
     .table-foot { margin-top: 14px; font-size: 0.7rem; color: #c9c1b4; line-height: 1.6; }
     footer { background: var(--mint); border-top: 4px solid var(--ink); padding: 18px 0; font-size: 0.7rem; font-weight: 700; }
     @media (max-width: 850px) { .leaderboards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .section-heading { align-items: start; flex-direction: column; } }
@@ -135,7 +140,7 @@
         </div>
         <div class="table-shell">
           <table aria-label="Spieler-Statistiken">
-            <thead><tr><th>Spieler</th><th>Spielzeit</th><th>Gekillte Mobs</th><th>Tode</th><th>Gebaute Blöcke</th><th>Abgebaute Blöcke</th><th>Blöcke gewandert</th><th>Tiere gezüchtet</th><th>Diamanterze</th><th>Mahlzeiten</th></tr></thead>
+            <thead id="players-table-head"><tr><th><button class="sort-button" type="button" data-sort="name">Spieler</button></th><th aria-sort="descending"><button class="sort-button" type="button" data-sort="playTimeSeconds">Spielzeit</button></th><th><button class="sort-button" type="button" data-sort="mobsKilled">Gekillte Mobs</button></th><th><button class="sort-button" type="button" data-sort="deaths">Tode</button></th><th><button class="sort-button" type="button" data-sort="blocksPlaced">Gebaute Blöcke</button></th><th><button class="sort-button" type="button" data-sort="blocksMined">Abgebaute Blöcke</button></th><th><button class="sort-button" type="button" data-sort="distanceBlocks">Blöcke gewandert</button></th><th><button class="sort-button" type="button" data-sort="animalsBred">Tiere gezüchtet</button></th><th><button class="sort-button" type="button" data-sort="diamondsMined">Diamanterze</button></th><th><button class="sort-button" type="button" data-sort="mealsEaten">Mahlzeiten</button></th></tr></thead>
             <tbody id="players-table-body" aria-live="polite"><tr><td class="table-empty" colspan="10">Spieler-Stats werden geladen …</td></tr></tbody>
           </table>
         </div>
@@ -170,6 +175,41 @@
       { key: 'diamondsMined', label: 'Erze' },
       { key: 'mealsEaten', label: 'Mahlzeiten' },
     ];
+    let currentSort = { key: 'playTimeSeconds', direction: 'desc' };
+    let playersForTable = [];
+
+    function sortPlayers(players) {
+      const direction = currentSort.direction === 'asc' ? 1 : -1;
+      return [...players].sort((a, b) => {
+        const left = currentSort.key === 'name'
+          ? (a.name || a.uuid || 'Unbekannt')
+          : Number(a[currentSort.key]) || 0;
+        const right = currentSort.key === 'name'
+          ? (b.name || b.uuid || 'Unbekannt')
+          : Number(b[currentSort.key]) || 0;
+        const comparison = currentSort.key === 'name'
+          ? left.localeCompare(right, 'de', { sensitivity: 'base' })
+          : left - right;
+        return comparison * direction || (a.name || '').localeCompare(b.name || '', 'de');
+      });
+    }
+
+    function updateSortIndicator() {
+      const header = document.querySelector(`#players-table-head [data-sort="${currentSort.key}"]`);
+      document.querySelectorAll('#players-table-head th').forEach((cell) => cell.removeAttribute('aria-sort'));
+      header?.closest('th')?.setAttribute('aria-sort', currentSort.direction === 'asc' ? 'ascending' : 'descending');
+    }
+
+    document.getElementById('players-table-head').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-sort]');
+      if (!button) return;
+      const key = button.dataset.sort;
+      currentSort = currentSort.key === key
+        ? { key, direction: currentSort.direction === 'desc' ? 'asc' : 'desc' }
+        : { key, direction: key === 'name' ? 'asc' : 'desc' };
+      updateSortIndicator();
+      renderPlayers(playersForTable);
+    });
 
     function formatPlayTime(seconds) {
       const totalMinutes = Math.floor((Number(seconds) || 0) / 60);
@@ -239,7 +279,7 @@
         return;
       }
 
-      for (const player of [...players].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'de'))) {
+      for (const player of sortPlayers(players)) {
         const row = document.createElement('tr');
         const nameCell = document.createElement('td');
         nameCell.className = 'player-name';
@@ -274,6 +314,8 @@
         const players = Array.isArray(payload) ? payload : payload.players;
         if (!Array.isArray(players)) throw new Error('Ungültiges players.json-Format');
 
+        playersForTable = players;
+        updateSortIndicator();
         renderPlayers(players);
         if (!players.length) {
           document.querySelectorAll('.board .empty').forEach((empty) => {

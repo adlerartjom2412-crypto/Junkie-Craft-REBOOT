@@ -3,151 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Junkie Craft REBOOT – Stats & Info</title>
+  <meta name="theme-color" content="#49ddd0" />
+  <title>Junkie Craft REBOOT – Stats</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #171411;
+      --paper: #fff7df;
+      --mint: #49ddd0;
+      --green: #6cdb50;
+      --purple: #c58be0;
+      --yellow: #ffd43b;
+      --red: #ff6254;
+      --blue: #8bcafa;
+      --pink: #edb2de;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Space Mono', monospace; background: #0d0d0d; color: #111; }
-    .wrap { max-width: 1050px; margin: 0 auto; }
-
-    .hero { background: #3ce6d4; padding: 2.5rem 1.5rem 3rem; border-bottom: 4px solid #0d0d0d; }
-    .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    h1 { font-family: 'Press Start 2P', monospace; font-size: clamp(1.6rem, 4.5vw, 2.8rem); line-height: 1.25; margin-bottom: 1rem; }
-    .subtitle { max-width: 660px; font-size: 0.95rem; line-height: 1.55; margin-bottom: 1.25rem; }
-
-    .top-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.75rem; }
-    .ip-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; background: #111; color: #fff; padding: 0.7rem 1rem; border: 3px solid #111; font-size: 0.85rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.78rem; padding: 0.65rem 1rem; border: 3px solid #111; background: #111; color: #3ce6d4; cursor: pointer; text-transform: uppercase; }
-    .btn:hover { background: #fff; color: #111; }
-    .btn-mint { border-color: #111; background: #5ee650; color: #111; }
-    .btn-mint:hover { background: #fff; color: #111; }
-
-    .cards-section { background: #0d0d0d; padding: 2.5rem 1.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; }
-    .tile { padding: 1.5rem; border: 3px solid #111; color: #111; }
-    .tile .num { font-family: 'Press Start 2P', monospace; font-size: clamp(1.05rem, 2.4vw, 1.45rem); margin-bottom: 0.65rem; line-height: 1.3; }
-    .tile .lbl { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
-    .t-green { background: #5ee650; }
-    .t-purple { background: #c58cff; }
-    .t-cyan { background: #3ce6d4; }
-    .t-red { background: #ff5f52; }
-
-    .yellow-section { background: #ffd43b; padding: 2rem 1.5rem; border-top: 4px solid #111; border-bottom: 4px solid #111; }
-    .yellow-box { border: 3px solid #111; padding: 1.25rem 1.5rem; background: #ffd43b; }
-    .yellow-box h2 { font-family: 'Press Start 2P', monospace; font-size: 1rem; margin-bottom: 0.6rem; }
-
-    .section { background: #141414; color: #f4f4ef; padding: 2.5rem 1.5rem; border-bottom: 4px solid #0d0d0d; }
-    .section.light { background: #f4f4ef; color: #111; }
-    .section h2 { font-family: 'Press Start 2P', monospace; font-size: 1.15rem; margin-bottom: 1.25rem; }
-
-    .rules { display: flex; flex-direction: column; gap: 0.75rem; }
-    details { background: #1d1d1d; border: 2px solid #2e2e2e; border-radius: 6px; padding: 0.9rem 1.1rem; }
-    summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    summary .idx { color: #3ce6d4; margin-right: 0.75rem; font-family: 'Press Start 2P', monospace; font-size: 0.8rem; }
-    details p { margin-top: 0.75rem; color: #d4d4d4; font-size: 0.9rem; line-height: 1.5; }
-
-    .mod-card { background: #fff; border: 3px solid #111; padding: 1.35rem 1.5rem; display: flex; flex-direction: column; gap: 0.65rem; }
-    .mod-card code { background: #ecece6; padding: 0.15rem 0.4rem; font-size: 0.85rem; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Space Mono', monospace; background: var(--paper); color: var(--ink); }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { background: var(--mint); border-bottom: 4px solid var(--ink); }
+    .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: 'Press Start 2P', monospace; font-size: 0.75rem; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; background: var(--purple); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-size: 0.72rem; }
+    .nav-link { color: var(--ink); background: var(--ink); color: var(--paper); padding: 13px 15px; font-family: inherit; font-weight: 700; font-size: 0.72rem; text-decoration: none; text-transform: uppercase; }
+    .hero { background: var(--mint); padding: 4.5rem 0 4rem; }
+    .eyebrow, .kicker { font-family: 'Press Start 2P', monospace; font-size: 0.65rem; line-height: 1.8; text-transform: uppercase; }
+    h1, h2, h3 { font-family: 'Press Start 2P', monospace; text-transform: uppercase; }
+    h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.2; margin: 0.75rem 0 1.1rem; }
+    .intro { max-width: 720px; font-family: Arial, sans-serif; font-size: 1.08rem; line-height: 1.65; }
+    .server-line { display: flex; align-items: center; gap: 9px; margin-top: 1.25rem; font-size: 0.78rem; font-weight: 700; }
+    .online-dot { width: 12px; height: 12px; background: var(--green); border: 2px solid var(--ink); }
+    .actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 1.6rem; }
+    .ip-box, .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-family: inherit; font-weight: 700; text-decoration: none; }
+    .ip-box { background: var(--ink); color: white; }
+    .ip-box strong { color: var(--mint); }
+    .button { background: var(--green); color: var(--ink); text-transform: uppercase; cursor: pointer; }
+    .button:hover { background: white; }
+    .button.download { background: var(--yellow); }
+    .howto { margin-top: 1.35rem; max-width: 760px; font-family: Arial, sans-serif; font-size: 1rem; line-height: 1.6; }
+    .section { padding: 3.2rem 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 1.7rem; }
+    h2 { font-size: clamp(1.2rem, 3vw, 1.75rem); line-height: 1.5; }
+    .section-note { font-family: Arial, sans-serif; color: #5c554b; font-size: 0.92rem; }
+    .leaderboards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .board { min-width: 0; padding: 18px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+    .board.blue { background: var(--blue); } .board.mint { background: var(--mint); } .board.purple { background: #2b1d32; color: white; }
+    .board.yellow { background: var(--yellow); } .board.green { background: var(--green); } .board.pink { background: var(--pink); }
+    .board.red { background: var(--red); } .board.orange { background: #ff9a2d; } .board.dark { background: #25211d; color: white; }
+    .board-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .board-icon { flex: 0 0 40px; height: 40px; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-size: 1.25rem; }
+    .board h3 { font-size: 0.72rem; line-height: 1.5; }
+    .board-sub { font-family: Arial, sans-serif; font-size: 0.83rem; margin-top: 3px; }
+    .empty { border-top: 1px solid currentColor; padding-top: 12px; font-size: 0.72rem; line-height: 1.7; opacity: 0.8; }
+    .players-section { background: #171411; color: var(--paper); padding: 3.2rem 0; }
+    .players-section .section-note { color: #c9c1b4; }
+    .table-shell { overflow-x: auto; border: 3px solid var(--ink); box-shadow: 5px 5px 0 #000; background: var(--paper); color: var(--ink); }
+    table { width: 100%; min-width: 980px; border-collapse: collapse; text-align: left; }
+    th { background: var(--yellow); font-family: 'Press Start 2P', monospace; font-size: 0.55rem; line-height: 1.7; padding: 15px 12px; border-bottom: 3px solid var(--ink); white-space: nowrap; }
+    td { padding: 14px 12px; border-bottom: 1px solid #d5cdb9; font-size: 0.78rem; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .player-name { font-weight: 700; }
+    .status { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
+    .status::before { content: ''; width: 9px; height: 9px; background: #aaa; border: 1px solid var(--ink); }
+    .table-empty { text-align: center; padding: 32px 16px; font-family: Arial, sans-serif; font-size: 0.95rem; white-space: normal; }
+    .table-foot { margin-top: 14px; font-size: 0.7rem; color: #c9c1b4; line-height: 1.6; }
+    footer { background: var(--mint); border-top: 4px solid var(--ink); padding: 18px 0; font-size: 0.7rem; font-weight: 700; }
+    @media (max-width: 850px) { .leaderboards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .section-heading { align-items: start; flex-direction: column; } }
+    @media (max-width: 560px) { .wrap { width: min(100% - 28px, 1120px); } .nav { min-height: 58px; } .brand { font-size: 0.58rem; gap: 9px; } .brand-mark { width: 32px; height: 32px; } .hero { padding: 3rem 0; } .leaderboards { grid-template-columns: 1fr; gap: 15px; } .actions > * { width: 100%; } .ip-box { justify-content: space-between; font-size: 0.75rem; } .section, .players-section { padding: 2.4rem 0; } }
   </style>
 </head>
 <body>
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Live vom Server · Junkie Craft REBOOT</div>
-      <h1>STATS &amp; INFO</h1>
-      <p class="subtitle">Server-IP, Modpack-Download und Regeln auf einen Blick – das Spieler-Tracking kommt morgen.</p>
-      <div class="top-actions">
-        <div class="ip-bar">
-          <span>IP: <strong id="server-ip">178.33.123.40:25605</strong></span>
-          <button class="btn" id="copy-ip" type="button">IP kopieren</button>
-        </div>
-        <a
-          class="btn btn-mint"
-          id="modpack-download"
-          href="https://github.com/adlerartjom2412-crypto/Junkie-Craft-REBOOT/releases/download/v1.0.0/Junkie.Craft.REBOOT.-.CHAPTER.2.1.0.0.mrpack"
-          download
-        >
-          Modpack (.mrpack)
-        </a>
-      </div>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#start" aria-label="Junkie Craft REBOOT Startseite"><span class="brand-mark">JC</span><span>JUNKIE CRAFT</span></a>
+      <a class="nav-link" href="#bestenlisten">Stats</a>
     </div>
-  </section>
+  </header>
 
-  <section class="cards-section">
-    <div class="wrap">
-      <div class="grid">
-        <div class="tile t-green">
-          <div class="num">KOMMT MORGEN</div>
-          <div class="lbl">Online &amp; Tracking</div>
+  <main>
+    <section class="hero" id="start">
+      <div class="wrap">
+        <p class="eyebrow">Live vom Server · Junkie Craft REBOOT</p>
+        <h1>Stats</h1>
+        <p class="intro">Wer ist online, wer erledigt die meisten Mobs und wer hat die meisten Blöcke gebaut? Hier findest du die Bestenlisten und alle Spieler-Stats auf einen Blick.</p>
+        <p class="server-line"><span class="online-dot" aria-hidden="true"></span> Server-IP und Modpack – alles für deinen Start</p>
+        <div class="actions">
+          <div class="ip-box"><span>IP: <strong id="server-ip">178.33.123.40:25605</strong></span><button class="button" id="copy-ip" type="button">IP kopieren</button></div>
+          <a class="button download" href="https://github.com/adlerartjom2412-crypto/Junkie-Craft-REBOOT/releases/download/v1.0.0/Junkie.Craft.REBOOT.-.CHAPTER.2.1.0.0.mrpack" download>Modpack herunterladen (.mrpack) ↓</a>
         </div>
-        <div class="tile t-purple">
-          <div class="num">KOMMT MORGEN</div>
-          <div class="lbl">Blöcke abgebaut</div>
-        </div>
-        <div class="tile t-cyan">
-          <div class="num">KOMMT MORGEN</div>
-          <div class="lbl">Spielzeit &amp; Gebaut</div>
-        </div>
-        <div class="tile t-red">
-          <div class="num">KOMMT MORGEN</div>
-          <div class="lbl">Tode &amp; Mob-Kills</div>
-        </div>
+        <p class="howto">Lade das Modpack herunter, installiere es in deinem Launcher und trag die Server-IP ein – dann kannst du direkt loslegen und mitspielen!</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="yellow-section">
-    <div class="wrap">
-      <div class="yellow-box">
-        <h2>TRACKING &amp; RANGLISTE</h2>
-        <p>Kommt morgen – die automatische Synchronisation der Spieler-Stats wird gerade fertig eingerichtet.</p>
+    <section class="section" id="bestenlisten">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Bestenlisten</h2>
+          <p class="section-note">Die Top-Spieler pro Kategorie</p>
+        </div>
+        <div class="leaderboards">
+          <article class="board green"><div class="board-head"><span class="board-icon" aria-hidden="true">⚔</span><div><h3>Mob-Jäger</h3><p class="board-sub">Gekillte Mobs</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
+          <article class="board red"><div class="board-head"><span class="board-icon" aria-hidden="true">✚</span><div><h3>Friedhof</h3><p class="board-sub">Tode</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
+          <article class="board blue"><div class="board-head"><span class="board-icon" aria-hidden="true">▧</span><div><h3>Baumeister</h3><p class="board-sub">Gebaute Blöcke</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
+          <article class="board yellow"><div class="board-head"><span class="board-icon" aria-hidden="true">⛏</span><div><h3>Abreißbirne</h3><p class="board-sub">Abgebaute Blöcke</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
+          <article class="board pink"><div class="board-head"><span class="board-icon" aria-hidden="true">➜</span><div><h3>Weltenbummler</h3><p class="board-sub">Blöcke gewandert</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
+          <article class="board dark"><div class="board-head"><span class="board-icon" aria-hidden="true">●</span><div><h3>Server-Status</h3><p class="board-sub">Wer ist gerade online?</p></div></div><p class="empty">Statusdaten werden angezeigt, sobald das Spieler-Tracking verbunden ist.</p></article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="wrap">
-      <h2>Regeln</h2>
-      <div class="rules">
-        <details open>
-          <summary><span><span class="idx">01.</span>Kein Griefing, Stehlen oder PvP ohne Zustimmung</span><span>v</span></summary>
-          <p>Fremde Basen, Kisten und Builds bleiben unberührt. Kämpfe gegen andere Spieler nur, wenn beide einverstanden sind.</p>
-        </details>
-        <details>
-          <summary><span><span class="idx">02.</span>Farmen vorher claimen</span><span>v</span></summary>
-          <p>Große Projekte und Farmen im Team absprechen und markieren, damit niemand versehentlich doppelt baut oder blockiert.</p>
-        </details>
-        <details>
-          <summary><span><span class="idx">03.</span>Nur die Mods aus unserem Modpack</span><span>v</span></summary>
-          <p>Keine unerlaubten Cheats, X-Ray-Texturepacks oder nicht freigegebenen Mods verwenden.</p>
-        </details>
-        <details>
-          <summary><span><span class="idx">04.</span>Abstand zum Spawn und zu anderen Basen</span><span>v</span></summary>
-          <p>Genug Platz lassen, damit Spawn-Bereich, Wege und Nachbarbasen sauber bleiben.</p>
-        </details>
+    <section class="players-section" id="spieler">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Alle Spieler</h2>
+          <p class="section-note">Alle Werte in einer Übersicht</p>
+        </div>
+        <div class="table-shell">
+          <table aria-label="Spieler-Statistiken">
+            <thead><tr><th>Spieler</th><th>Status</th><th>Gekillte Mobs</th><th>Tode</th><th>Gebaute Blöcke</th><th>Abgebaute Blöcke</th><th>Blöcke gewandert</th></tr></thead>
+            <tbody><tr><td class="table-empty" colspan="7">Die Spielertabelle ist bereit – Spieler und Statistiken erscheinen hier, sobald das Live-Tracking verbunden ist.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-foot">Hinweis: Für echte Ranglisten und Spielerwerte muss die Website noch mit den Server-Stats verbunden werden.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section light">
-    <div class="wrap">
-      <h2>Modpack-Details</h2>
-      <div class="mod-card">
-        <p><strong>Mod-Hinweis im Paket:</strong> <code>mod-access-control-fabric-26_4-1_0_3-ohne-befehle.jar</code>[cite: 10]</p>
-        <p><strong>Wichtig:</strong> In deinem GitHub Release muss der exakte Dateiname der hochgeladenen <code>.mrpack</code>-Datei zur <code>href</code>-URL oben passen, sonst gibt es beim Klick ein 404.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
+  <footer><div class="wrap">Junkie Craft REBOOT · Stats</div></footer>
 
   <script>
-    document.getElementById("copy-ip").addEventListener("click", async () => {
-      const ip = document.getElementById("server-ip").textContent;
-      try { await navigator.clipboard.writeText(ip); } catch {}
-      const btn = document.getElementById("copy-ip");
-      btn.textContent = "Kopiert!";
-      setTimeout(() => { btn.textContent = "IP kopieren"; }, 1500);
+    const copyButton = document.getElementById('copy-ip');
+    copyButton.addEventListener('click', async () => {
+      const ip = document.getElementById('server-ip').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(ip);
+        copyButton.textContent = 'Kopiert!';
+      } catch {
+        copyButton.textContent = ip;
+      }
+      window.setTimeout(() => { copyButton.textContent = 'IP kopieren'; }, 1600);
     });
   </script>
 </body>

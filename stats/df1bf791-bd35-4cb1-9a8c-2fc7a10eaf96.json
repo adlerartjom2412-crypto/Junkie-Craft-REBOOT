@@ -1,0 +1,30 @@
+{
+  "stats": {
+    "minecraft:mined": {
+      "minecraft:short_grass": 5
+    },
+    "minecraft:dropped": {
+      "minecraft:wheat_seeds": 2
+    },
+    "minecraft:custom": {
+      "minecraft:damage_resisted": 30,
+      "minecraft:time_since_rest": 4343,
+      "minecraft:walk_one_cm": 3074,
+      "minecraft:leave_game": 1,
+      "minecraft:damage_taken": 60,
+      "minecraft:play_time": 4343,
+      "minecraft:jump": 158,
+      "minecraft:time_since_death": 4343,
+      "minecraft:aviate_one_cm": 140770,
+      "minecraft:drop": 2,
+      "minecraft:sprint_one_cm": 14866,
+      "minecraft:fall_one_cm": 7700,
+      "minecraft:total_world_time": 4343,
+      "minecraft:fly_one_cm": 52707
+    },
+    "minecraft:picked_up": {
+      "minecraft:wheat_seeds": 2
+    }
+  },
+  "DataVersion": 5141
+}

@@ -45,7 +45,7 @@ jobs:
           set sftp:auto-confirm yes
           set net:max-retries 2
           set net:timeout 20
-          mirror --only-newer --include-glob *.json /world/stats stats
+          mirror --only-newer --include-glob *.json /world/players/stats stats
           bye
           LFTP
 

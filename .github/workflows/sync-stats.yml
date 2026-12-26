@@ -1,0 +1,75 @@
+name: Sync Minecraft player stats
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-player-stats
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Download Minecraft stats over SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASS: ${{ secrets.SFTP_PASS }}
+        run: |
+          set -euo pipefail
+          : "${SFTP_HOST:?GitHub Secret SFTP_HOST fehlt}"
+          : "${SFTP_PORT:?GitHub Secret SFTP_PORT fehlt}"
+          : "${SFTP_USER:?GitHub Secret SFTP_USER fehlt}"
+          : "${SFTP_PASS:?GitHub Secret SFTP_PASS fehlt}"
+          mkdir -p stats data
+
+          lftp -u "$SFTP_USER","$SFTP_PASS" -p "$SFTP_PORT" "sftp://$SFTP_HOST" <<'LFTP'
+          set sftp:auto-confirm yes
+          set net:max-retries 2
+          set net:timeout 20
+          mirror --only-newer --include-glob *.json /world/stats stats
+          bye
+          LFTP
+
+          # usercache.json usually sits in the server root; some hosts expose it
+          # below the world directory. It is optional for the stats sync.
+          lftp -u "$SFTP_USER","$SFTP_PASS" -p "$SFTP_PORT" "sftp://$SFTP_HOST" -e 'set sftp:auto-confirm yes; get /usercache.json -o stats/usercache.json; bye' || true
+          if [ ! -s stats/usercache.json ]; then
+            lftp -u "$SFTP_USER","$SFTP_PASS" -p "$SFTP_PORT" "sftp://$SFTP_HOST" -e 'set sftp:auto-confirm yes; get /world/usercache.json -o stats/usercache.json; bye' || true
+          fi
+          if [ ! -s stats/usercache.json ]; then
+            echo 'Keine usercache.json gefunden; UUIDs werden als Spielernamen verwendet.'
+          fi
+
+      - name: Build combined player data
+        run: node scripts/build-players.mjs
+
+      - name: Commit changed stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/ data/players.json
+          if git diff --cached --quiet; then
+            echo 'Keine geänderten Stats – kein Commit nötig.'
+          else
+            git commit -m "chore: sync player stats [skip ci]"
+            git push
+          fi

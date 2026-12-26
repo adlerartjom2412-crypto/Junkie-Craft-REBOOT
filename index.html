@@ -59,6 +59,12 @@
     .board h3 { font-size: 0.72rem; line-height: 1.5; }
     .board-sub { font-family: Arial, sans-serif; font-size: 0.83rem; margin-top: 3px; }
     .empty { border-top: 1px solid currentColor; padding-top: 12px; font-size: 0.72rem; line-height: 1.7; opacity: 0.8; }
+    .board-list { list-style: none; border-top: 1px solid currentColor; }
+    .board-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); font-size: 0.68rem; }
+    .board-list li:last-child { border-bottom: 0; }
+    .rank { font-weight: 700; }
+    .leader-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .leader-value { font-weight: 700; white-space: nowrap; }
     .players-section { background: #171411; color: var(--paper); padding: 3.2rem 0; }
     .players-section .section-note { color: #c9c1b4; }
     .table-shell { overflow-x: auto; border: 3px solid var(--ink); box-shadow: 5px 5px 0 #000; background: var(--paper); color: var(--ink); }
@@ -106,12 +112,12 @@
           <p class="section-note">Die Top-Spieler pro Kategorie</p>
         </div>
         <div class="leaderboards">
-          <article class="board green"><div class="board-head"><span class="board-icon" aria-hidden="true">⚔</span><div><h3>Mob-Jäger</h3><p class="board-sub">Gekillte Mobs</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
-          <article class="board red"><div class="board-head"><span class="board-icon" aria-hidden="true">✚</span><div><h3>Friedhof</h3><p class="board-sub">Tode</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
-          <article class="board blue"><div class="board-head"><span class="board-icon" aria-hidden="true">▧</span><div><h3>Baumeister</h3><p class="board-sub">Gebaute Blöcke</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
-          <article class="board yellow"><div class="board-head"><span class="board-icon" aria-hidden="true">⛏</span><div><h3>Abreißbirne</h3><p class="board-sub">Abgebaute Blöcke</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
-          <article class="board pink"><div class="board-head"><span class="board-icon" aria-hidden="true">➜</span><div><h3>Weltenbummler</h3><p class="board-sub">Blöcke gewandert</p></div></div><p class="empty">Noch keine Live-Stats verfügbar.</p></article>
-          <article class="board dark"><div class="board-head"><span class="board-icon" aria-hidden="true">●</span><div><h3>Server-Status</h3><p class="board-sub">Wer ist gerade online?</p></div></div><p class="empty">Statusdaten werden angezeigt, sobald das Spieler-Tracking verbunden ist.</p></article>
+          <article class="board green" data-board="mobsKilled"><div class="board-head"><span class="board-icon" aria-hidden="true">⚔</span><div><h3>Mob-Jäger</h3><p class="board-sub">Gekillte Mobs</p></div></div><p class="empty">Stats werden geladen …</p></article>
+          <article class="board red" data-board="deaths"><div class="board-head"><span class="board-icon" aria-hidden="true">✚</span><div><h3>Friedhof</h3><p class="board-sub">Tode</p></div></div><p class="empty">Stats werden geladen …</p></article>
+          <article class="board blue" data-board="blocksPlaced"><div class="board-head"><span class="board-icon" aria-hidden="true">▧</span><div><h3>Baumeister</h3><p class="board-sub">Gebaute Blöcke (Schätzwert)</p></div></div><p class="empty">Stats werden geladen …</p></article>
+          <article class="board yellow" data-board="blocksMined"><div class="board-head"><span class="board-icon" aria-hidden="true">⛏</span><div><h3>Abreißbirne</h3><p class="board-sub">Abgebaute Blöcke</p></div></div><p class="empty">Stats werden geladen …</p></article>
+          <article class="board pink" data-board="distanceBlocks"><div class="board-head"><span class="board-icon" aria-hidden="true">➜</span><div><h3>Weltenbummler</h3><p class="board-sub">Blöcke gewandert</p></div></div><p class="empty">Stats werden geladen …</p></article>
+          <article class="board dark" data-board="status"><div class="board-head"><span class="board-icon" aria-hidden="true">●</span><div><h3>Server-Status</h3><p class="board-sub">Wer ist gerade online?</p></div></div><p class="empty">Status wird geladen …</p></article>
         </div>
       </div>
     </section>
@@ -125,10 +131,10 @@
         <div class="table-shell">
           <table aria-label="Spieler-Statistiken">
             <thead><tr><th>Spieler</th><th>Status</th><th>Gekillte Mobs</th><th>Tode</th><th>Gebaute Blöcke</th><th>Abgebaute Blöcke</th><th>Blöcke gewandert</th></tr></thead>
-            <tbody><tr><td class="table-empty" colspan="7">Die Spielertabelle ist bereit – Spieler und Statistiken erscheinen hier, sobald das Live-Tracking verbunden ist.</td></tr></tbody>
+            <tbody id="players-table-body" aria-live="polite"><tr><td class="table-empty" colspan="7">Spieler-Stats werden geladen …</td></tr></tbody>
           </table>
         </div>
-        <p class="table-foot">Hinweis: Für echte Ranglisten und Spielerwerte muss die Website noch mit den Server-Stats verbunden werden.</p>
+        <p class="table-foot" id="stats-note">Stats werden aus dem letzten erfolgreichen SFTP-Sync geladen. Vanilla speichert keine aktuelle Online-Anzeige; gebaute Blöcke sind ein Näherungswert aus verwendeten Items.</p>
       </div>
     </section>
   </main>
@@ -146,6 +152,138 @@
       }
       window.setTimeout(() => { copyButton.textContent = 'IP kopieren'; }, 1600);
     });
+
+    const numberFormat = new Intl.NumberFormat('de-DE');
+    const statBoards = [
+      { key: 'mobsKilled', label: 'Mobs' },
+      { key: 'deaths', label: 'Tode' },
+      { key: 'blocksPlaced', label: 'Blöcke' },
+      { key: 'blocksMined', label: 'Blöcke' },
+      { key: 'distanceBlocks', label: 'Blöcke' },
+    ];
+
+    function statusText(status) {
+      if (status === 'online') return 'Online';
+      if (status === 'offline') return 'Offline';
+      return 'Unbekannt';
+    }
+
+    function renderLeaderboard(board, players, key, valueLabel) {
+      const sorted = [...players].sort((a, b) => Number(b[key] || 0) - Number(a[key] || 0)).slice(0, 10);
+      if (!sorted.length) return;
+      const list = document.createElement('ol');
+      list.className = 'board-list';
+      sorted.forEach((player, index) => {
+        const row = document.createElement('li');
+        const rank = document.createElement('span');
+        rank.className = 'rank';
+        rank.textContent = `${index + 1}.`;
+        const name = document.createElement('span');
+        name.className = 'leader-name';
+        name.textContent = player.name || player.uuid || 'Unbekannt';
+        const value = document.createElement('span');
+        value.className = 'leader-value';
+        value.textContent = `${numberFormat.format(Number(player[key]) || 0)} ${valueLabel}`;
+        row.append(rank, name, value);
+        list.append(row);
+      });
+      board.replaceChild(list, board.querySelector('.empty'));
+    }
+
+    function renderStatusLeaderboard(board, players) {
+      const sorted = [...players].sort((a, b) => {
+        const statusOrder = { online: 0, offline: 1 };
+        return (statusOrder[a.status] ?? 2) - (statusOrder[b.status] ?? 2)
+          || (a.name || '').localeCompare(b.name || '', 'de');
+      }).slice(0, 10);
+      if (!sorted.length) return;
+      const list = document.createElement('ol');
+      list.className = 'board-list';
+      sorted.forEach((player, index) => {
+        const row = document.createElement('li');
+        const rank = document.createElement('span');
+        rank.className = 'rank';
+        rank.textContent = `${index + 1}.`;
+        const name = document.createElement('span');
+        name.className = 'leader-name';
+        name.textContent = player.name || player.uuid || 'Unbekannt';
+        const status = document.createElement('span');
+        status.className = 'leader-value';
+        status.textContent = statusText(player.status);
+        row.append(rank, name, status);
+        list.append(row);
+      });
+      board.replaceChild(list, board.querySelector('.empty'));
+    }
+
+    function renderPlayers(players) {
+      const tableBody = document.getElementById('players-table-body');
+      tableBody.replaceChildren();
+      if (!players.length) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.className = 'table-empty';
+        cell.colSpan = 7;
+        cell.textContent = 'Noch keine Spieler-Stats vorhanden. Der nächste erfolgreiche Sync füllt diese Tabelle.';
+        row.append(cell);
+        tableBody.append(row);
+        return;
+      }
+
+      for (const player of [...players].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'de'))) {
+        const row = document.createElement('tr');
+        const values = [
+          { text: player.name || player.uuid || 'Unbekannt', className: 'player-name' },
+          { text: statusText(player.status), className: 'status' },
+          { text: numberFormat.format(Number(player.mobsKilled) || 0) },
+          { text: numberFormat.format(Number(player.deaths) || 0) },
+          { text: numberFormat.format(Number(player.blocksPlaced) || 0) },
+          { text: numberFormat.format(Number(player.blocksMined) || 0) },
+          { text: numberFormat.format(Number(player.distanceBlocks) || 0) },
+        ];
+        for (const value of values) {
+          const cell = document.createElement('td');
+          cell.textContent = value.text;
+          if (value.className) cell.className = value.className;
+          row.append(cell);
+        }
+        tableBody.append(row);
+      }
+    }
+
+    async function loadPlayerStats() {
+      try {
+        const response = await fetch('data/players.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = await response.json();
+        const players = Array.isArray(payload) ? payload : payload.players;
+        if (!Array.isArray(players)) throw new Error('Ungültiges players.json-Format');
+
+        renderPlayers(players);
+        if (!players.length) {
+          document.querySelectorAll('.board .empty').forEach((empty) => {
+            empty.textContent = 'Noch keine Spieler-Stats vorhanden.';
+          });
+        }
+        for (const { key, label } of statBoards) {
+          const board = document.querySelector(`[data-board="${key}"]`);
+          if (board) renderLeaderboard(board, players, key, label);
+        }
+
+        const statusBoard = document.querySelector('[data-board="status"]');
+        const knownStatuses = players.filter((player) => player.status === 'online' || player.status === 'offline');
+        if (knownStatuses.length) renderStatusLeaderboard(statusBoard, knownStatuses);
+        else statusBoard.querySelector('.empty').textContent = 'Online-Status ist in den Server-Stats nicht enthalten.';
+      } catch (error) {
+        document.getElementById('players-table-body').innerHTML = '<tr><td class="table-empty" colspan="7">Stats konnten gerade nicht geladen werden. Bitte später erneut versuchen.</td></tr>';
+        document.querySelectorAll('.board .empty').forEach((empty) => {
+          empty.textContent = 'Stats derzeit nicht verfügbar.';
+        });
+        console.error('Spieler-Stats konnten nicht geladen werden:', error);
+      }
+    }
+
+    loadPlayerStats();
   </script>
 </body>
 </html>

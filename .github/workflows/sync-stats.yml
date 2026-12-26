@@ -24,8 +24,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install -y lftp
+      - name: Install SFTP tools
+        run: sudo apt-get update && sudo apt-get install -y openssh-client sshpass
 
       - name: Download Minecraft stats over SFTP
         env:
@@ -41,22 +41,51 @@ jobs:
           : "${SFTP_PASS:?GitHub Secret SFTP_PASS fehlt}"
           mkdir -p stats data
 
-          lftp -u "$SFTP_USER","$SFTP_PASS" -p "$SFTP_PORT" "sftp://$SFTP_HOST" <<'LFTP'
-          set sftp:auto-confirm yes
-          set net:max-retries 2
-          set net:timeout 20
-          mirror --only-newer --include-glob *.json /world/players/stats stats
-          bye
-          LFTP
-
-          # usercache.json usually sits in the server root; some hosts expose it
-          # below the world directory. It is optional for the stats sync.
-          lftp -u "$SFTP_USER","$SFTP_PASS" -p "$SFTP_PORT" "sftp://$SFTP_HOST" -e 'set sftp:auto-confirm yes; get /usercache.json -o stats/usercache.json; bye' || true
-          if [ ! -s stats/usercache.json ]; then
-            lftp -u "$SFTP_USER","$SFTP_PASS" -p "$SFTP_PORT" "sftp://$SFTP_HOST" -e 'set sftp:auto-confirm yes; get /world/usercache.json -o stats/usercache.json; bye' || true
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          touch "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          KNOWN_HOST="[$SFTP_HOST]:$SFTP_PORT"
+          if ! ssh-keygen -F "$KNOWN_HOST" -f "$HOME/.ssh/known_hosts" >/dev/null 2>&1; then
+            echo "Lese SSH-Host-Key für $SFTP_HOST:$SFTP_PORT …"
+            if ! ssh-keyscan -T 15 -p "$SFTP_PORT" -H "$SFTP_HOST" 2>/dev/null >> "$HOME/.ssh/known_hosts"; then
+              echo '::error::Host-Key konnte nicht per ssh-keyscan gelesen werden.'
+              exit 1
+            fi
           fi
-          if [ ! -s stats/usercache.json ]; then
-            echo 'Keine usercache.json gefunden; UUIDs werden als Spielernamen verwendet.'
+          if ! ssh-keygen -F "$KNOWN_HOST" -f "$HOME/.ssh/known_hosts" >/dev/null 2>&1; then
+            echo '::error::Kein passender Eintrag in known_hosts gefunden.'
+            exit 1
+          fi
+          echo 'Bekannte Host-Key-Fingerprints:'
+          ssh-keygen -lf "$HOME/.ssh/known_hosts" || true
+
+          # sshpass reads the password from SSHPASS, never from the command line.
+          export SSHPASS="$SFTP_PASS"
+          unset SFTP_PASS
+          SSH_OPTIONS=(-oBatchMode=no -oStrictHostKeyChecking=yes -oUserKnownHostsFile="$HOME/.ssh/known_hosts" -oConnectTimeout=15)
+
+          run_sftp_batch() {
+            printf '%s\n' "$@" | sshpass -e sftp -P "$SFTP_PORT" "${SSH_OPTIONS[@]}" -b - "$SFTP_USER@$SFTP_HOST"
+          }
+
+          PRIMARY_STATS_PATH='/world/players/stats'
+          FALLBACK_STATS_PATH='/world/stats'
+          echo "Lade Stats aus $PRIMARY_STATS_PATH …"
+          if ! run_sftp_batch "cd $PRIMARY_STATS_PATH" 'lcd stats' 'mget *.json'; then
+            echo "::warning::SFTP-Download aus $PRIMARY_STATS_PATH fehlgeschlagen; prüfe Fallback $FALLBACK_STATS_PATH. Kontrolliere Zugangsdaten und den Pfad im Server-Dateimanager."
+            echo "Lade Stats aus $FALLBACK_STATS_PATH …"
+            if ! run_sftp_batch "cd $FALLBACK_STATS_PATH" 'lcd stats' 'mget *.json'; then
+              echo '::error::SFTP-Login oder Stats-Pfad fehlgeschlagen. Prüfe SFTP_HOST, SFTP_PORT, SFTP_USER, SFTP_PASS und den sichtbaren Remote-Pfad.'
+              exit 1
+            fi
+          fi
+
+          # usercache.json is optional and is normally in the server root.
+          if ! run_sftp_batch 'lcd stats' 'get /usercache.json usercache.json' >/dev/null 2>&1; then
+            if ! run_sftp_batch 'lcd stats' 'get /world/usercache.json usercache.json' >/dev/null 2>&1; then
+              echo 'Keine usercache.json gefunden; UUIDs werden als Spielernamen verwendet.'
+            fi
           fi
 
       - name: Build combined player data

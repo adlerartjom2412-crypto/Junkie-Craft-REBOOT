@@ -4,6 +4,20 @@ import path from 'node:path';
 const statsDir = path.resolve('stats');
 const outputPath = path.resolve('data/players.json');
 const UUID_FILE = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.json$/i;
+const FOOD_ITEMS = new Set([
+  'minecraft:apple', 'minecraft:baked_potato', 'minecraft:beef', 'minecraft:beetroot',
+  'minecraft:beetroot_soup', 'minecraft:bread', 'minecraft:carrot', 'minecraft:cake',
+  'minecraft:chicken', 'minecraft:chorus_fruit', 'minecraft:cod', 'minecraft:cooked_beef',
+  'minecraft:cooked_chicken', 'minecraft:cooked_cod', 'minecraft:cooked_mutton',
+  'minecraft:cooked_porkchop', 'minecraft:cooked_rabbit', 'minecraft:cooked_salmon',
+  'minecraft:cookie', 'minecraft:dried_kelp', 'minecraft:enchanted_golden_apple',
+  'minecraft:glow_berries', 'minecraft:golden_apple', 'minecraft:golden_carrot',
+  'minecraft:honey_bottle', 'minecraft:melon_slice', 'minecraft:mushroom_stew',
+  'minecraft:mutton', 'minecraft:porkchop', 'minecraft:potato', 'minecraft:pumpkin_pie',
+  'minecraft:rabbit', 'minecraft:rabbit_stew', 'minecraft:rotten_flesh',
+  'minecraft:spider_eye', 'minecraft:suspicious_stew', 'minecraft:sweet_berries',
+  'minecraft:tropical_fish', 'minecraft:pufferfish', 'minecraft:salmon',
+]);
 
 function normalizedUuid(value) {
   return String(value ?? '').replaceAll('-', '').toLowerCase();
@@ -14,8 +28,10 @@ function numericEntries(value) {
   return Object.entries(value).filter(([, count]) => Number.isFinite(Number(count)));
 }
 
-function sumStats(stats, category) {
-  return numericEntries(stats?.[category]).reduce((total, [, count]) => total + Number(count), 0);
+function sumStats(stats, category, includeKey = () => true) {
+  return numericEntries(stats?.[category])
+    .filter(([key]) => includeKey(key))
+    .reduce((total, [, count]) => total + Number(count), 0);
 }
 
 function firstStat(stats, keys) {
@@ -78,6 +94,11 @@ for (const fileName of files) {
     status: 'unknown',
     mobsKilled: sumStats(stats, 'minecraft:killed'),
     deaths: firstStat(stats, ['minecraft:deaths']),
+    playTimeSeconds: Math.floor((Number(custom['minecraft:play_time']) || 0) / 20),
+    animalsBred: firstStat(stats, ['minecraft:animals_bred']),
+    diamondsMined: sumStats(stats, 'minecraft:mined', (key) =>
+      key === 'minecraft:diamond_ore' || key === 'minecraft:deepslate_diamond_ore'),
+    mealsEaten: sumStats(stats, 'minecraft:used', (key) => FOOD_ITEMS.has(key)),
     // Vanilla exposes item-use counts, not a dedicated placed-block total.
     // This is a useful estimate, but can include non-block item uses.
     blocksPlaced: sumStats(stats, 'minecraft:used'),

@@ -114,11 +114,15 @@
           <p class="section-note">Die Top-Spieler pro Kategorie</p>
         </div>
         <div class="leaderboards">
+          <article class="board purple" data-board="playTimeSeconds"><div class="board-head"><span class="board-icon" aria-hidden="true">◷</span><div><h3>Dauerzocker</h3><p class="board-sub">Spielzeit</p></div></div><p class="empty">Stats werden geladen …</p></article>
           <article class="board green" data-board="mobsKilled"><div class="board-head"><span class="board-icon" aria-hidden="true">⚔</span><div><h3>Mob-Jäger</h3><p class="board-sub">Gekillte Mobs</p></div></div><p class="empty">Stats werden geladen …</p></article>
           <article class="board red" data-board="deaths"><div class="board-head"><span class="board-icon" aria-hidden="true">✚</span><div><h3>Friedhof</h3><p class="board-sub">Tode</p></div></div><p class="empty">Stats werden geladen …</p></article>
           <article class="board blue" data-board="blocksPlaced"><div class="board-head"><span class="board-icon" aria-hidden="true">▧</span><div><h3>Baumeister</h3><p class="board-sub">Gebaute Blöcke (Schätzwert)</p></div></div><p class="empty">Stats werden geladen …</p></article>
           <article class="board yellow" data-board="blocksMined"><div class="board-head"><span class="board-icon" aria-hidden="true">⛏</span><div><h3>Abreißbirne</h3><p class="board-sub">Abgebaute Blöcke</p></div></div><p class="empty">Stats werden geladen …</p></article>
           <article class="board pink" data-board="distanceBlocks"><div class="board-head"><span class="board-icon" aria-hidden="true">➜</span><div><h3>Weltenbummler</h3><p class="board-sub">Blöcke gewandert</p></div></div><p class="empty">Stats werden geladen …</p></article>
+          <article class="board orange" data-board="animalsBred"><div class="board-head"><span class="board-icon" aria-hidden="true">♥</span><div><h3>Tierzüchter</h3><p class="board-sub">Gezüchtete Tiere</p></div></div><p class="empty">Stats werden geladen …</p></article>
+          <article class="board blue" data-board="diamondsMined"><div class="board-head"><span class="board-icon" aria-hidden="true">◆</span><div><h3>Diamantenjäger</h3><p class="board-sub">Abgebaute Diamanterze</p></div></div><p class="empty">Stats werden geladen …</p></article>
+          <article class="board yellow" data-board="mealsEaten"><div class="board-head"><span class="board-icon" aria-hidden="true">☻</span><div><h3>Schlemmer</h3><p class="board-sub">Verzehrte Mahlzeiten</p></div></div><p class="empty">Stats werden geladen …</p></article>
         </div>
       </div>
     </section>
@@ -131,11 +135,11 @@
         </div>
         <div class="table-shell">
           <table aria-label="Spieler-Statistiken">
-            <thead><tr><th>Spieler</th><th>Gekillte Mobs</th><th>Tode</th><th>Gebaute Blöcke</th><th>Abgebaute Blöcke</th><th>Blöcke gewandert</th></tr></thead>
-            <tbody id="players-table-body" aria-live="polite"><tr><td class="table-empty" colspan="6">Spieler-Stats werden geladen …</td></tr></tbody>
+            <thead><tr><th>Spieler</th><th>Spielzeit</th><th>Gekillte Mobs</th><th>Tode</th><th>Gebaute Blöcke</th><th>Abgebaute Blöcke</th><th>Blöcke gewandert</th><th>Tiere gezüchtet</th><th>Diamanterze</th><th>Mahlzeiten</th></tr></thead>
+            <tbody id="players-table-body" aria-live="polite"><tr><td class="table-empty" colspan="10">Spieler-Stats werden geladen …</td></tr></tbody>
           </table>
         </div>
-        <p class="table-foot" id="stats-note">Stats werden aus dem letzten erfolgreichen SFTP-Sync geladen. Gebaute Blöcke sind ein Näherungswert aus verwendeten Items.</p>
+        <p class="table-foot" id="stats-note">Spielzeit wird aus Minecraft-Ticks berechnet. Diamanten zählen abgebaute Diamanterze; Tiere zählen gezüchtete Tiere. Mahlzeiten werden über die Nutzungsstatistik bekannter Essensitems gezählt.</p>
       </div>
     </section>
   </main>
@@ -156,12 +160,23 @@
 
     const numberFormat = new Intl.NumberFormat('de-DE');
     const statBoards = [
+      { key: 'playTimeSeconds', format: formatPlayTime },
       { key: 'mobsKilled', label: 'Mobs' },
       { key: 'deaths', label: 'Tode' },
       { key: 'blocksPlaced', label: 'Blöcke' },
       { key: 'blocksMined', label: 'Blöcke' },
       { key: 'distanceBlocks', label: 'Blöcke' },
+      { key: 'animalsBred', label: 'Tiere' },
+      { key: 'diamondsMined', label: 'Erze' },
+      { key: 'mealsEaten', label: 'Mahlzeiten' },
     ];
+
+    function formatPlayTime(seconds) {
+      const totalMinutes = Math.floor((Number(seconds) || 0) / 60);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+      return `${numberFormat.format(hours)} Std. ${String(minutes).padStart(2, '0')} Min.`;
+    }
 
     function createPlayerIdentity(player) {
       const identity = document.createElement('span');
@@ -187,7 +202,7 @@
       return identity;
     }
 
-    function renderLeaderboard(board, players, key, valueLabel) {
+    function renderLeaderboard(board, players, key, valueLabel, formatter) {
       const sorted = [...players].sort((a, b) => Number(b[key] || 0) - Number(a[key] || 0)).slice(0, 10);
       if (!sorted.length) return;
       const list = document.createElement('ol');
@@ -201,7 +216,9 @@
         name.classList.add('leader-identity');
         const value = document.createElement('span');
         value.className = 'leader-value';
-        value.textContent = `${numberFormat.format(Number(player[key]) || 0)} ${valueLabel}`;
+        value.textContent = formatter
+          ? formatter(Number(player[key]) || 0)
+          : `${numberFormat.format(Number(player[key]) || 0)} ${valueLabel}`;
         row.append(rank, name, value);
         list.append(row);
       });
@@ -215,7 +232,7 @@
         const row = document.createElement('tr');
         const cell = document.createElement('td');
         cell.className = 'table-empty';
-        cell.colSpan = 6;
+        cell.colSpan = 10;
         cell.textContent = 'Noch keine Spieler-Stats vorhanden. Der nächste erfolgreiche Sync füllt diese Tabelle.';
         row.append(cell);
         tableBody.append(row);
@@ -230,11 +247,15 @@
         row.append(nameCell);
 
         const values = [
+          { text: formatPlayTime(player.playTimeSeconds) },
           { text: numberFormat.format(Number(player.mobsKilled) || 0) },
           { text: numberFormat.format(Number(player.deaths) || 0) },
           { text: numberFormat.format(Number(player.blocksPlaced) || 0) },
           { text: numberFormat.format(Number(player.blocksMined) || 0) },
           { text: numberFormat.format(Number(player.distanceBlocks) || 0) },
+          { text: numberFormat.format(Number(player.animalsBred) || 0) },
+          { text: numberFormat.format(Number(player.diamondsMined) || 0) },
+          { text: numberFormat.format(Number(player.mealsEaten) || 0) },
         ];
         for (const value of values) {
           const cell = document.createElement('td');
@@ -259,13 +280,13 @@
             empty.textContent = 'Noch keine Spieler-Stats vorhanden.';
           });
         }
-        for (const { key, label } of statBoards) {
+        for (const { key, label, format } of statBoards) {
           const board = document.querySelector(`[data-board="${key}"]`);
-          if (board) renderLeaderboard(board, players, key, label);
+          if (board) renderLeaderboard(board, players, key, label, format);
         }
 
       } catch (error) {
-        document.getElementById('players-table-body').innerHTML = '<tr><td class="table-empty" colspan="6">Stats konnten gerade nicht geladen werden. Bitte später erneut versuchen.</td></tr>';
+        document.getElementById('players-table-body').innerHTML = '<tr><td class="table-empty" colspan="10">Stats konnten gerade nicht geladen werden. Bitte später erneut versuchen.</td></tr>';
         document.querySelectorAll('.board .empty').forEach((empty) => {
           empty.textContent = 'Stats derzeit nicht verfügbar.';
         });

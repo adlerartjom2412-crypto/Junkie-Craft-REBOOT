@@ -63,7 +63,6 @@
     .board-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); font-size: 0.68rem; }
     .board-list li:last-child { border-bottom: 0; }
     .rank { font-weight: 700; }
-    .leader-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .leader-value { font-weight: 700; white-space: nowrap; }
     .players-section { background: #171411; color: var(--paper); padding: 3.2rem 0; }
     .players-section .section-note { color: #c9c1b4; }
@@ -73,8 +72,11 @@
     td { padding: 14px 12px; border-bottom: 1px solid #d5cdb9; font-size: 0.78rem; white-space: nowrap; }
     tbody tr:last-child td { border-bottom: 0; }
     .player-name { font-weight: 700; }
-    .status { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
-    .status::before { content: ''; width: 9px; height: 9px; background: #aaa; border: 1px solid var(--ink); }
+    .player-identity { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+    .player-avatar { flex: 0 0 auto; width: 30px; height: 30px; image-rendering: pixelated; border: 2px solid var(--ink); background: #ddd; }
+    .player-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .leader-identity { width: 100%; gap: 7px; }
+    .leader-identity .player-avatar { width: 22px; height: 22px; border-width: 1px; }
     .table-empty { text-align: center; padding: 32px 16px; font-family: Arial, sans-serif; font-size: 0.95rem; white-space: normal; }
     .table-foot { margin-top: 14px; font-size: 0.7rem; color: #c9c1b4; line-height: 1.6; }
     footer { background: var(--mint); border-top: 4px solid var(--ink); padding: 18px 0; font-size: 0.7rem; font-weight: 700; }
@@ -95,7 +97,7 @@
       <div class="wrap">
         <p class="eyebrow">Live vom Server · Junkie Craft REBOOT</p>
         <h1>Stats</h1>
-        <p class="intro">Wer ist online, wer erledigt die meisten Mobs und wer hat die meisten Blöcke gebaut? Hier findest du die Bestenlisten und alle Spieler-Stats auf einen Blick.</p>
+        <p class="intro">Wer erledigt die meisten Mobs und wer hat die meisten Blöcke gebaut? Hier findest du die Bestenlisten und alle Spieler-Stats auf einen Blick.</p>
         <p class="server-line"><span class="online-dot" aria-hidden="true"></span> Server-IP und Modpack – alles für deinen Start</p>
         <div class="actions">
           <div class="ip-box"><span>IP: <strong id="server-ip">178.33.123.40:25605</strong></span><button class="button" id="copy-ip" type="button">IP kopieren</button></div>
@@ -117,7 +119,6 @@
           <article class="board blue" data-board="blocksPlaced"><div class="board-head"><span class="board-icon" aria-hidden="true">▧</span><div><h3>Baumeister</h3><p class="board-sub">Gebaute Blöcke (Schätzwert)</p></div></div><p class="empty">Stats werden geladen …</p></article>
           <article class="board yellow" data-board="blocksMined"><div class="board-head"><span class="board-icon" aria-hidden="true">⛏</span><div><h3>Abreißbirne</h3><p class="board-sub">Abgebaute Blöcke</p></div></div><p class="empty">Stats werden geladen …</p></article>
           <article class="board pink" data-board="distanceBlocks"><div class="board-head"><span class="board-icon" aria-hidden="true">➜</span><div><h3>Weltenbummler</h3><p class="board-sub">Blöcke gewandert</p></div></div><p class="empty">Stats werden geladen …</p></article>
-          <article class="board dark" data-board="status"><div class="board-head"><span class="board-icon" aria-hidden="true">●</span><div><h3>Server-Status</h3><p class="board-sub">Wer ist gerade online?</p></div></div><p class="empty">Status wird geladen …</p></article>
         </div>
       </div>
     </section>
@@ -130,11 +131,11 @@
         </div>
         <div class="table-shell">
           <table aria-label="Spieler-Statistiken">
-            <thead><tr><th>Spieler</th><th>Status</th><th>Gekillte Mobs</th><th>Tode</th><th>Gebaute Blöcke</th><th>Abgebaute Blöcke</th><th>Blöcke gewandert</th></tr></thead>
-            <tbody id="players-table-body" aria-live="polite"><tr><td class="table-empty" colspan="7">Spieler-Stats werden geladen …</td></tr></tbody>
+            <thead><tr><th>Spieler</th><th>Gekillte Mobs</th><th>Tode</th><th>Gebaute Blöcke</th><th>Abgebaute Blöcke</th><th>Blöcke gewandert</th></tr></thead>
+            <tbody id="players-table-body" aria-live="polite"><tr><td class="table-empty" colspan="6">Spieler-Stats werden geladen …</td></tr></tbody>
           </table>
         </div>
-        <p class="table-foot" id="stats-note">Stats werden aus dem letzten erfolgreichen SFTP-Sync geladen. Vanilla speichert keine aktuelle Online-Anzeige; gebaute Blöcke sind ein Näherungswert aus verwendeten Items.</p>
+        <p class="table-foot" id="stats-note">Stats werden aus dem letzten erfolgreichen SFTP-Sync geladen. Gebaute Blöcke sind ein Näherungswert aus verwendeten Items.</p>
       </div>
     </section>
   </main>
@@ -162,10 +163,28 @@
       { key: 'distanceBlocks', label: 'Blöcke' },
     ];
 
-    function statusText(status) {
-      if (status === 'online') return 'Online';
-      if (status === 'offline') return 'Offline';
-      return 'Unbekannt';
+    function createPlayerIdentity(player) {
+      const identity = document.createElement('span');
+      identity.className = 'player-identity';
+
+      const avatar = document.createElement('img');
+      avatar.className = 'player-avatar';
+      avatar.alt = '';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.loading = 'lazy';
+      const uuid = String(player.uuid || '').replaceAll('-', '');
+      if (/^[0-9a-f]{32}$/i.test(uuid)) {
+        avatar.src = `https://mc-heads.net/avatar/${uuid}/32`;
+        avatar.addEventListener('error', () => { avatar.hidden = true; }, { once: true });
+      } else {
+        avatar.hidden = true;
+      }
+
+      const label = document.createElement('span');
+      label.className = 'player-label';
+      label.textContent = player.name || player.uuid || 'Unbekannt';
+      identity.append(avatar, label);
+      return identity;
     }
 
     function renderLeaderboard(board, players, key, valueLabel) {
@@ -178,39 +197,12 @@
         const rank = document.createElement('span');
         rank.className = 'rank';
         rank.textContent = `${index + 1}.`;
-        const name = document.createElement('span');
-        name.className = 'leader-name';
-        name.textContent = player.name || player.uuid || 'Unbekannt';
+        const name = createPlayerIdentity(player);
+        name.classList.add('leader-identity');
         const value = document.createElement('span');
         value.className = 'leader-value';
         value.textContent = `${numberFormat.format(Number(player[key]) || 0)} ${valueLabel}`;
         row.append(rank, name, value);
-        list.append(row);
-      });
-      board.replaceChild(list, board.querySelector('.empty'));
-    }
-
-    function renderStatusLeaderboard(board, players) {
-      const sorted = [...players].sort((a, b) => {
-        const statusOrder = { online: 0, offline: 1 };
-        return (statusOrder[a.status] ?? 2) - (statusOrder[b.status] ?? 2)
-          || (a.name || '').localeCompare(b.name || '', 'de');
-      }).slice(0, 10);
-      if (!sorted.length) return;
-      const list = document.createElement('ol');
-      list.className = 'board-list';
-      sorted.forEach((player, index) => {
-        const row = document.createElement('li');
-        const rank = document.createElement('span');
-        rank.className = 'rank';
-        rank.textContent = `${index + 1}.`;
-        const name = document.createElement('span');
-        name.className = 'leader-name';
-        name.textContent = player.name || player.uuid || 'Unbekannt';
-        const status = document.createElement('span');
-        status.className = 'leader-value';
-        status.textContent = statusText(player.status);
-        row.append(rank, name, status);
         list.append(row);
       });
       board.replaceChild(list, board.querySelector('.empty'));
@@ -223,7 +215,7 @@
         const row = document.createElement('tr');
         const cell = document.createElement('td');
         cell.className = 'table-empty';
-        cell.colSpan = 7;
+        cell.colSpan = 6;
         cell.textContent = 'Noch keine Spieler-Stats vorhanden. Der nächste erfolgreiche Sync füllt diese Tabelle.';
         row.append(cell);
         tableBody.append(row);
@@ -232,9 +224,12 @@
 
       for (const player of [...players].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'de'))) {
         const row = document.createElement('tr');
+        const nameCell = document.createElement('td');
+        nameCell.className = 'player-name';
+        nameCell.append(createPlayerIdentity(player));
+        row.append(nameCell);
+
         const values = [
-          { text: player.name || player.uuid || 'Unbekannt', className: 'player-name' },
-          { text: statusText(player.status), className: 'status' },
           { text: numberFormat.format(Number(player.mobsKilled) || 0) },
           { text: numberFormat.format(Number(player.deaths) || 0) },
           { text: numberFormat.format(Number(player.blocksPlaced) || 0) },
@@ -244,7 +239,6 @@
         for (const value of values) {
           const cell = document.createElement('td');
           cell.textContent = value.text;
-          if (value.className) cell.className = value.className;
           row.append(cell);
         }
         tableBody.append(row);
@@ -270,12 +264,8 @@
           if (board) renderLeaderboard(board, players, key, label);
         }
 
-        const statusBoard = document.querySelector('[data-board="status"]');
-        const knownStatuses = players.filter((player) => player.status === 'online' || player.status === 'offline');
-        if (knownStatuses.length) renderStatusLeaderboard(statusBoard, knownStatuses);
-        else statusBoard.querySelector('.empty').textContent = 'Online-Status ist in den Server-Stats nicht enthalten.';
       } catch (error) {
-        document.getElementById('players-table-body').innerHTML = '<tr><td class="table-empty" colspan="7">Stats konnten gerade nicht geladen werden. Bitte später erneut versuchen.</td></tr>';
+        document.getElementById('players-table-body').innerHTML = '<tr><td class="table-empty" colspan="6">Stats konnten gerade nicht geladen werden. Bitte später erneut versuchen.</td></tr>';
         document.querySelectorAll('.board .empty').forEach((empty) => {
           empty.textContent = 'Stats derzeit nicht verfügbar.';
         });
